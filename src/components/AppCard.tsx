@@ -15,7 +15,7 @@ export function AppCard({ name, description, iconUrl }: AppCardProps) {
     return (
         <motion.div
             whileHover={{ scale: 1.02 }}
-            className="group relative p-6 rounded-2xl bg-card border border-card-border hover:border-accent/50 transition-colors duration-300 overflow-hidden"
+            className="group relative p-6 rounded-2xl bg-zinc-800 border border-card-border hover:border-accent/50 transition-colors duration-300 overflow-hidden"
         >
             <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
                 <ArrowUpRight className="w-5 h-5 text-accent" />

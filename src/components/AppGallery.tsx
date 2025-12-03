@@ -5,20 +5,20 @@ import { AppCard } from "./AppCard";
 
 const apps = [
     {
-        name: "Focus Flow",
-        description: "A minimalistic productivity timer designed to help you enter deep work states effortlessly.",
+        name: "Coming Soon",
+        description: "Coming Soon",
     },
     {
-        name: "Lumina",
-        description: "AI-powered photo enhancer that brings your memories to life with a single tap.",
+        name: "Coming Soon",
+        description: "Coming Soon",
     },
     {
-        name: "Echo Notes",
-        description: "Voice-first note taking app that organizes your thoughts automatically.",
+        name: "Coming Soon",
+        description: "Coming Soon",
     },
     {
-        name: "Zen Weather",
-        description: "Beautifully animated weather forecasts that calm your mind.",
+        name: "Coming Soon",
+        description: "Coming Soon",
     },
 ];
 

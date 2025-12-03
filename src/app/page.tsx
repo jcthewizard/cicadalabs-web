@@ -6,52 +6,52 @@ import { useRef, useState } from "react";
 
 const apps = [
   {
-    image: "https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?q=80&w=800&auto=format&fit=crop",
-    text: "Focus Flow",
-    description: "Master your time with deep work sessions.",
-    longDescription: "Focus Flow helps you achieve flow state by blocking distractions and managing your energy cycles. Includes customizable timers, ambient soundscapes, and detailed productivity analytics.",
-    downloads: "2.5M+",
-    rating: 4.8
+    image: "/on_logo_padded.png",
+    text: "Coming Soon",
+    description: "Coming Soon",
+    longDescription: "Coming Soon",
+    downloads: "",
+    rating: 0
   },
   {
-    image: "https://images.unsplash.com/photo-1535905557558-afc4877a26fc?q=80&w=800&auto=format&fit=crop",
-    text: "Lumina",
-    description: "Enhance your photos with AI-powered magic.",
-    longDescription: "Professional-grade photo editing made accessible. Lumina uses advanced machine learning to intelligently adjust lighting, color, and composition in seconds.",
-    downloads: "1.2M+",
-    rating: 4.9
+    image: "https://placehold.co/600x800/27272a/27272a.png",
+    text: "Coming Soon",
+    description: "Coming Soon",
+    longDescription: "Coming Soon",
+    downloads: "",
+    rating: 0
   },
   {
-    image: "https://images.unsplash.com/photo-1587620962725-abab7fe55159?q=80&w=800&auto=format&fit=crop",
-    text: "Echo Notes",
-    description: "Voice-first notes that organize themselves.",
-    longDescription: "Just speak your thoughts, and Echo Notes captures, transcribes, and organizes them into actionable items, summaries, and searchable tags automatically.",
-    downloads: "850k+",
-    rating: 4.7
+    image: "https://placehold.co/600x800/27272a/27272a.png",
+    text: "Coming Soon",
+    description: "Coming Soon",
+    longDescription: "Coming Soon",
+    downloads: "",
+    rating: 0
   },
   {
-    image: "https://images.unsplash.com/photo-1516245834210-c4c14278733f?q=80&w=800&auto=format&fit=crop",
-    text: "Zen Weather",
-    description: "Weather forecasts that bring you peace.",
-    longDescription: "A minimal weather app that focuses on what you need to know. Features beautiful, calming animations that reflect the current weather conditions.",
-    downloads: "3.1M+",
-    rating: 4.6
+    image: "https://placehold.co/600x800/27272a/27272a.png",
+    text: "Coming Soon",
+    description: "Coming Soon",
+    longDescription: "Coming Soon",
+    downloads: "",
+    rating: 0
   },
   {
-    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=800&auto=format&fit=crop",
-    text: "Cicada",
-    description: "The silent hum of productivity.",
-    longDescription: "Our flagship OS enhancement tool. Cicada optimizes your device's background processes to improve battery life and performance without you lifting a finger.",
-    downloads: "5M+",
-    rating: 4.9
+    image: "https://placehold.co/600x800/27272a/27272a.png",
+    text: "Coming Soon",
+    description: "Coming Soon",
+    longDescription: "Coming Soon",
+    downloads: "",
+    rating: 0
   },
   {
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop",
-    text: "Orbit",
-    description: "Navigate your digital universe.",
-    longDescription: "A spatial file manager that lets you organize your digital life in 3D space. Intuitive, fast, and visually stunning way to manage your files.",
-    downloads: "900k+",
-    rating: 4.5
+    image: "https://placehold.co/600x800/27272a/27272a.png",
+    text: "Coming Soon",
+    description: "Coming Soon",
+    longDescription: "Coming Soon",
+    downloads: "",
+    rating: 0
   },
 ];
 

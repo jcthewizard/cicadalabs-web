@@ -55,7 +55,7 @@ function createBackTexture(gl: OGLRenderingContext, data: any, width = 1024, hei
     if (!ctx) return new Texture(gl);
 
     // Background
-    ctx.fillStyle = '#0a0a0a';
+    ctx.fillStyle = '#27272a';
     ctx.fillRect(0, 0, width, height);
 
     // Text Config
@@ -65,54 +65,88 @@ function createBackTexture(gl: OGLRenderingContext, data: any, width = 1024, hei
     // Safety check for data
     const safeData = data || {};
     const description = safeData.longDescription || 'No description available.';
-    const downloads = safeData.downloads || 'N/A';
-    const rating = safeData.rating || 0;
+    const downloads = safeData.downloads;
+    const rating = safeData.rating;
 
-    // 1. Description (Top)
-    ctx.font = '300 36px Figtree, sans-serif'; // Lighter weight, larger size
-    const words = description.split(' ');
-    let line = '';
-    let y = 120; // Start higher
-    const maxWidth = width - 160; // More padding
-    const lineHeight = 50;
+    const hasStats = downloads && rating;
 
-    for (let n = 0; n < words.length; n++) {
-        const testLine = line + words[n] + ' ';
-        const metrics = ctx.measureText(testLine);
-        const testWidth = metrics.width;
-        if (testWidth > maxWidth && n > 0) {
-            ctx.fillText(line, width / 2, y);
-            line = words[n] + ' ';
-            y += lineHeight;
-        } else {
-            line = testLine;
+    if (!hasStats) {
+        // Center the description vertically and horizontally
+        ctx.font = '300 48px Figtree, sans-serif';
+        const words = description.split(' ');
+        let line = '';
+        const maxWidth = width - 200;
+        const lineHeight = 64;
+
+        // Calculate lines first
+        const lines = [];
+        for (let n = 0; n < words.length; n++) {
+            const testLine = line + words[n] + ' ';
+            const metrics = ctx.measureText(testLine);
+            const testWidth = metrics.width;
+            if (testWidth > maxWidth && n > 0) {
+                lines.push(line);
+                line = words[n] + ' ';
+            } else {
+                line = testLine;
+            }
         }
+        lines.push(line);
+
+        const totalTextHeight = lines.length * lineHeight;
+        let y = (height - totalTextHeight) / 2 + (lineHeight / 3); // Approximate vertical centering
+
+        for (const l of lines) {
+            ctx.fillText(l, width / 2, y);
+            y += lineHeight;
+        }
+    } else {
+        // Layout with stats
+        // 1. Description (Top)
+        ctx.font = '300 36px Figtree, sans-serif';
+        const words = description.split(' ');
+        let line = '';
+        let y = 120;
+        const maxWidth = width - 160;
+        const lineHeight = 50;
+
+        for (let n = 0; n < words.length; n++) {
+            const testLine = line + words[n] + ' ';
+            const metrics = ctx.measureText(testLine);
+            const testWidth = metrics.width;
+            if (testWidth > maxWidth && n > 0) {
+                ctx.fillText(line, width / 2, y);
+                line = words[n] + ' ';
+                y += lineHeight;
+            } else {
+                line = testLine;
+            }
+        }
+        ctx.fillText(line, width / 2, y);
+
+        // 2. Downloads (Middle)
+        y += 120;
+        ctx.fillStyle = '#3b82f6';
+        ctx.font = 'bold 64px Figtree, sans-serif';
+        ctx.fillText(downloads, width / 2, y);
+
+        y += 50;
+        ctx.fillStyle = '#888888';
+        ctx.font = '400 24px Figtree, sans-serif';
+        ctx.fillText('DOWNLOADS', width / 2, y);
+
+        // 3. Rating (Bottom)
+        y += 100;
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 64px Figtree, sans-serif';
+        ctx.fillText(rating.toString(), width / 2, y);
+
+        y += 50;
+        const stars = '★★★★★';
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '40px sans-serif';
+        ctx.fillText(stars, width / 2, y);
     }
-    ctx.fillText(line, width / 2, y);
-
-    // 2. Downloads (Middle)
-    y += 120; // Spacing
-    ctx.fillStyle = '#3b82f6'; // Blue accent
-    ctx.font = 'bold 64px Figtree, sans-serif';
-    ctx.fillText(downloads, width / 2, y);
-
-    y += 50;
-    ctx.fillStyle = '#888888';
-    ctx.font = '400 24px Figtree, sans-serif';
-    ctx.fillText('DOWNLOADS', width / 2, y);
-
-    // 3. Rating (Bottom)
-    y += 100; // Spacing
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 64px Figtree, sans-serif';
-    ctx.fillText(rating.toString(), width / 2, y);
-
-    y += 50;
-    // Stars
-    const stars = '★★★★★';
-    ctx.fillStyle = '#fbbf24'; // Gold
-    ctx.font = '40px sans-serif'; // Standard font for stars to ensure rendering
-    ctx.fillText(stars, width / 2, y);
 
     const texture = new Texture(gl, { generateMipmaps: true });
     texture.image = canvas;
